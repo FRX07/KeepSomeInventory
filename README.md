@@ -20,8 +20,26 @@ This data pack aims to give dangerous areas their **risk back** while still allo
 - You can **modify the items that should be dropped** on death by opening the zip/jar and modifying the tag located at `data/pskeep2/tags/item/drop.json`.
 
 ## CraftBukkit Servers (Spigot, Paper, Purpur, etc.)
-This datapack **works with CraftBukkit**, provided you set `/gamerule keepInventory true` in each world, because CraftBukkit has separate gamerules for each world (the Nether and the End are considered separate worlds).
-Not setting the `keepInventory` rule to `true` for a world or dimension will cause the default Minecraft death and drop item behaviour.
+This datapack **works with CraftBukkit**, provided you set `/gamerule keep_inventory true` in each world, because CraftBukkit has separate gamerules for each world (the Nether and the End are considered separate worlds).
+Not setting the `keep_inventory` rule to `true` for a world or dimension will cause the default Minecraft death and drop item behaviour.
+
+## Minecraft 26.1.2 (Fabric)
+This project targets **Minecraft 26.1.2** (data pack format `101`). Note that recent versions moved gamerules to a registry and renamed them to `snake_case`, so `keepInventory` is now `keep_inventory`.
+
+### Building
+Requires Python with [`beet`](https://github.com/mcbeet/beet)/[`mecha`](https://github.com/mcbeet/mecha)/[`bolt`](https://github.com/mcbeet/bolt):
+```sh
+pip install beet mecha bolt
+beet build
+```
+This produces both a plain data pack and a ready-to-use Fabric mod jar at `build/KeepSomeInventory-<version>+26.1.2.jar`.
+
+### Installing the Fabric mod
+1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft 26.1.2.
+2. Drop **[Fabric API](https://modrinth.com/mod/fabric-api)** for 26.1.2 into your `mods/` folder — it provides the resource loader that activates the bundled data pack, so the mod does nothing without it.
+3. Drop `KeepSomeInventory-<version>+26.1.2.jar` into your `mods/` folder.
+
+Alternatively, the same jar (or the plain data pack zip) can be dropped straight into a world's `datapacks/` folder.
 
 ---
 [![PuckiSilver on GitHub](https://raw.githubusercontent.com/PuckiSilver/static-files/main/link_logos/GitHub.png)](https://github.com/PuckiSilver)[![PuckiSilver on modrinth](https://raw.githubusercontent.com/PuckiSilver/static-files/main/link_logos/modrinth.png)](https://modrinth.com/user/PuckiSilver)[![PuckiSilver on PlanetMinecraft](https://raw.githubusercontent.com/PuckiSilver/static-files/main/link_logos/PlanetMinecraft.png)](https://planetminecraft.com/m/PuckiSilver)[![PuckiSilver on PayPal](https://raw.githubusercontent.com/PuckiSilver/static-files/main/link_logos/PayPal.png)](https://paypal.me/puckisilver)

@@ -1,7 +1,6 @@
 name: KeepSomeInventory
 author: PuckiSilver
 version: v2.0.1
-output: build
 require:
   - bolt
 
@@ -9,11 +8,14 @@ data_pack:
   load: src
   name: KeepSomeInventory
   description: Don't lose your equipment when dying
+  min_format: [101, 0]
+  max_format: [101, 1]
 
 pipeline:
   - mecha
   - plugins.remove_empty_functions
   - plugins.credit
+  - plugins.fabric_mod
   # - beet.contrib.minify_json
 
 meta:
